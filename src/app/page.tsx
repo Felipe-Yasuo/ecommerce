@@ -1,24 +1,23 @@
 import { getProducts } from "@/lib/api";
-import { formatBRL } from "@/utils/money";
+import { ProductCard } from "@/components/ProductCard";
 
 export default async function Home() {
   const products = await getProducts();
 
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold">E-commerce</h1>
-      <p className="text-sm text-zinc-500 mt-1">
-        Produtos carregados: {products.length}
-      </p>
+    <main className="space-y-6">
+      <section className="rounded-2xl border bg-white p-5 shadow-sm">
+        <h1 className="text-2xl font-bold">Produtos</h1>
+        <p className="mt-1 text-sm text-zinc-600">
+          Grid responsivo + card reutilizável (Next/Image + Tailwind)
+        </p>
+      </section>
 
-      <ul className="mt-6 space-y-2">
-        {products.slice(0, 5).map((p) => (
-          <li key={p.id} className="flex items-center justify-between border rounded-lg p-3">
-            <span className="line-clamp-1">{p.title}</span>
-            <span className="font-semibold">{formatBRL(p.price)}</span>
-          </li>
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {products.map((p) => (
+          <ProductCard key={p.id} product={p} />
         ))}
-      </ul>
+      </section>
     </main>
   );
 }

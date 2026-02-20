@@ -1,4 +1,4 @@
-import type { Product } from "@/types/procut";
+import type { Product } from "@/types/product";
 
 const BASE_URL = "https://fakestoreapi.com";
 
