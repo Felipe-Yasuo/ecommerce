@@ -2,19 +2,22 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getProductById } from "@/lib/api";
 import { formatBRL } from "@/utils/money";
+import { AddToCartButton } from "@/components/AddToCartButton";
 
 type PageProps = {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 };
 
 export default async function ProductPage({ params }: PageProps) {
-    const id = Number(params.id);
+    const { id } = await params;
 
-    if (!Number.isFinite(id)) notFound();
+    const numericId = Number(id);
+
+    if (!Number.isFinite(numericId)) notFound();
 
     let product;
     try {
-        product = await getProductById(id);
+        product = await getProductById(numericId);
     } catch {
         notFound();
     }
@@ -38,7 +41,9 @@ export default async function ProductPage({ params }: PageProps) {
                 <div className="rounded-2xl border bg-white p-5 shadow-sm">
                     <p className="text-xs text-zinc-500">{product.category}</p>
                     <h1 className="mt-2 text-2xl font-bold">{product.title}</h1>
-                    <p className="mt-3 text-3xl font-semibold">{formatBRL(product.price)}</p>
+                    <p className="mt-3 text-3xl font-semibold">
+                        {formatBRL(product.price)}
+                    </p>
 
                     {product.rating && (
                         <p className="mt-2 text-sm text-zinc-600">
@@ -47,13 +52,7 @@ export default async function ProductPage({ params }: PageProps) {
                     )}
 
                     <div className="mt-5 flex gap-3">
-                        <button
-                            disabled
-                            className="w-full rounded-xl bg-zinc-200 px-4 py-3 font-medium text-zinc-600"
-                            title="Vamos habilitar na etapa 4"
-                        >
-                            Adicionar ao carrinho (Etapa 4)
-                        </button>
+                        <AddToCartButton product={product} />
 
                         <a
                             href="/"
